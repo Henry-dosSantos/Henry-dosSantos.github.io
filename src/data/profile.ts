@@ -98,13 +98,13 @@ export const skills: { group: string; items: string[] }[] = [
 
 export const sideBuilds: { title: string; text: string; tag: string }[] = [
   {
-    title: 'Electric ducted-fan flying wing',
-    text: 'SR-71 and B-2 inspired flying wing with an onboard thermal angle.',
-    tag: 'Early stage',
-  },
-  {
     title: 'Dual RTX 3090 inference workstation',
     text: 'Local AI inference machine. Runs a 32B model at 8-bit with tensor parallelism across both cards.',
     tag: 'Personal build',
+  },
+  {
+    title: 'Dossier and SantOSD apps',
+    text: 'Two apps built with Claude: Dossier for gym tracking and SantOSD, a laptop on-screen display.',
+    tag: 'Pending App Store release',
   },
 ];

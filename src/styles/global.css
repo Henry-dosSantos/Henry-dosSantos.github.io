@@ -11,6 +11,10 @@
   --heat: #a8360a;
   --heat-tint: #fbeee6;
   --hot: #ff6a3d;
+  --white-16: rgb(255 255 255 / 0.16);
+  --white-40: rgb(255 255 255 / 0.4);
+  --white-50: rgb(255 255 255 / 0.5);
+  --gold-light-45: rgb(222 189 136 / 0.45);
 
   --bg: var(--white);
   --fg: var(--black);
@@ -76,6 +80,7 @@ html {
   scroll-padding-top: calc(var(--header-h) + 1.5rem);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {

@@ -8,7 +8,6 @@ import {
   DENSE_CH,
   GEO_IDS,
   GEO_LABELS,
-  HEAT,
   HOLE_IN,
   HOLE_OUT,
   HOLE_R,
@@ -90,49 +89,38 @@ const finX = Array.from({ length: RAD.fins }, (_, i) => RAD.x - RAD.w / 2 + (RAD
         GEO_IDS.map((g) => (
           <g class="loop__body" data-body={g} mask={`url(#loop-m-${g})`}>
             <g transform={plate}>
-              <rect width={PLATE.w} height={PLATE.h} rx={PLATE.r} fill="#1c1c1c" stroke="#debd88" stroke-width={sw(1.5)} />
+              <rect style="fill: var(--black-2); stroke: var(--gold-light)" width={PLATE.w} height={PLATE.h} rx={PLATE.r} stroke-width={sw(1.5)} />
             </g>
           </g>
         ))
       }
 
       <g transform={plate}>
-        <rect x={INNER.x} y={INNER.y} width={INNER.w} height={INNER.h} fill="none" stroke="rgb(255 255 255 / 0.16)" stroke-width={sw(1)}></rect>
-        {BOLTS.map(([x, y]) => <circle cx={x} cy={y} r={BOLT_R} fill="#000"></circle>)}
-        <circle cx={PORT_IN.x} cy={PORT_IN.y} r={PORT_R} fill="none" stroke="#debd88" stroke-width={sw(1.5)}></circle>
-        <circle cx={PORT_OUT.x} cy={PORT_OUT.y} r={PORT_R} fill="none" stroke="#debd88" stroke-width={sw(1.5)}></circle>
-        <circle cx={HOLE_IN.x} cy={HOLE_IN.y} r={HOLE_R} fill="none" stroke="rgb(255 255 255 / 0.4)" stroke-width={sw(1)}></circle>
-        <circle cx={HOLE_OUT.x} cy={HOLE_OUT.y} r={HOLE_R} fill="none" stroke="rgb(255 255 255 / 0.4)" stroke-width={sw(1)}></circle>
-        <rect x={HEAT.x} y={HEAT.y} width={HEAT.w} height={HEAT.h} fill="none" stroke="#ff6a3d" stroke-width={sw(1.5)} stroke-dasharray={`${sw(7)} ${sw(6)}`}></rect>
+        <rect style="stroke: var(--white-16)" x={INNER.x} y={INNER.y} width={INNER.w} height={INNER.h} fill="none" stroke-width={sw(1)}></rect>
+        {BOLTS.map(([x, y]) => <circle style="fill: var(--black)" cx={x} cy={y} r={BOLT_R}></circle>)}
+        <circle style="stroke: var(--gold-light)" cx={PORT_IN.x} cy={PORT_IN.y} r={PORT_R} fill="none" stroke-width={sw(1.5)}></circle>
+        <circle style="stroke: var(--gold-light)" cx={PORT_OUT.x} cy={PORT_OUT.y} r={PORT_R} fill="none" stroke-width={sw(1.5)}></circle>
+        <circle style="stroke: var(--white-40)" cx={HOLE_IN.x} cy={HOLE_IN.y} r={HOLE_R} fill="none" stroke-width={sw(1)}></circle>
+        <circle style="stroke: var(--white-40)" cx={HOLE_OUT.x} cy={HOLE_OUT.y} r={HOLE_R} fill="none" stroke-width={sw(1)}></circle>
       </g>
 
-      <path d={TUBE_D} fill="none" stroke="#debd88" stroke-width={TUBE_W} mask="url(#loop-tube-m)"></path>
+      <path style="stroke: var(--gold-light)" d={TUBE_D} fill="none" stroke-width={TUBE_W} mask="url(#loop-tube-m)"></path>
 
-      <rect x={RAD.x - RAD.w / 2} y={RAD.y - RAD.h / 2} width={RAD.w} height={RAD.h} fill="none" stroke="#debd88" stroke-width="1.5"></rect>
-      {finX.map((x) => <line x1={x} y1={RAD.y - RAD.h / 2} x2={x} y2={RAD.y + RAD.h / 2} stroke="rgb(222 189 136 / 0.45)" stroke-width="1"></line>)}
+      <rect style="stroke: var(--gold-light)" x={RAD.x - RAD.w / 2} y={RAD.y - RAD.h / 2} width={RAD.w} height={RAD.h} fill="none" stroke-width="1.5"></rect>
+      {finX.map((x) => <line style="stroke: var(--gold-light-45)" x1={x} y1={RAD.y - RAD.h / 2} x2={x} y2={RAD.y + RAD.h / 2} stroke-width="1"></line>)}
 
-      <rect x={RES.x - RES.w / 2} y={RES.y - RES.h / 2} width={RES.w} height={RES.h} fill="#1c1c1c" stroke="#debd88" stroke-width="1.5"></rect>
-      <line x1={RES.x - RES.w / 2} y1={RES.y - RES.h / 2 + 14} x2={RES.x + RES.w / 2} y2={RES.y - RES.h / 2 + 14} stroke="rgb(255 255 255 / 0.5)" stroke-width="1"></line>
+      <rect style="fill: var(--black-2); stroke: var(--gold-light)" x={RES.x - RES.w / 2} y={RES.y - RES.h / 2} width={RES.w} height={RES.h} stroke-width="1.5"></rect>
+      <line style="stroke: var(--white-50)" x1={RES.x - RES.w / 2} y1={RES.y - RES.h / 2 + 14} x2={RES.x + RES.w / 2} y2={RES.y - RES.h / 2 + 14} stroke-width="1"></line>
 
-      <circle cx={PUMP.x} cy={PUMP.y} r={PUMP.r} fill="#1c1c1c" stroke="#debd88" stroke-width="1.5"></circle>
-      <polygon points={`${PUMP.x - 12},${PUMP.y} ${PUMP.x + 8},${PUMP.y - 11} ${PUMP.x + 8},${PUMP.y + 11}`} fill="none" stroke="#debd88" stroke-width="1.5" stroke-linejoin="round"></polygon>
+      <circle style="fill: var(--black-2); stroke: var(--gold-light)" cx={PUMP.x} cy={PUMP.y} r={PUMP.r} stroke-width="1.5"></circle>
+      <polygon style="stroke: var(--gold-light)" points={`${PUMP.x - 12},${PUMP.y} ${PUMP.x + 8},${PUMP.y - 11} ${PUMP.x + 8},${PUMP.y + 11}`} fill="none" stroke-width="1.5" stroke-linejoin="round"></polygon>
 
-      <circle cx={SENSOR.x} cy={SENSOR.y} r={SENSOR.r} fill="#1c1c1c" stroke="#debd88" stroke-width="1.5"></circle>
-      <line x1={SENSOR.x - 10} y1={SENSOR.y} x2={SENSOR.x + 10} y2={SENSOR.y} stroke="#debd88" stroke-width="1.5"></line>
-      <line x1={SENSOR.x} y1={SENSOR.y - 10} x2={SENSOR.x} y2={SENSOR.y + 10} stroke="#debd88" stroke-width="1.5"></line>
+      <circle style="fill: var(--black-2); stroke: var(--gold-light)" cx={SENSOR.x} cy={SENSOR.y} r={SENSOR.r} stroke-width="1.5"></circle>
+      <line style="stroke: var(--gold-light)" x1={SENSOR.x - 10} y1={SENSOR.y} x2={SENSOR.x + 10} y2={SENSOR.y} stroke-width="1.5"></line>
+      <line style="stroke: var(--gold-light)" x1={SENSOR.x} y1={SENSOR.y - 10} x2={SENSOR.x} y2={SENSOR.y + 10} stroke-width="1.5"></line>
 
-      <polygon points="39.5,190 48.5,190 44,200" fill="#debd88"></polygon>
-      <polygon points="671.5,200 680.5,200 676,190" fill="#debd88"></polygon>
-
-      <g class="loop__label">
-        <text x="560" y="118">120 mm radiator</text>
-        <text x="400" y="118">Reservoir</text>
-        <text x="250" y="118">PWM pump</text>
-        <text x={SENSOR.x} y="118">Flow sensor</text>
-        <text class="loop__plate-label" x="208" y="228">Inlet</text>
-        <text class="loop__plate-label" x="512" y="228">Outlet</text>
-        <text class="loop__plate-label loop__heat" x="360" y="421">Heat source under the base, 40 to 100 W</text>
-      </g>
+      <polygon style="fill: var(--gold-light)" points="39.5,190 48.5,190 44,200"></polygon>
+      <polygon style="fill: var(--gold-light)" points="671.5,200 680.5,200 676,190"></polygon>
     </svg>
   </div>
   <div class="loop__geo" role="group" aria-label="Channel body">
@@ -196,21 +184,8 @@ const finX = Array.from({ length: RAD.fins }, (_, i) => RAD.x - RAD.w / 2 + (RAD
     display: inline;
   }
 
-  .loop__label {
-    font-family: var(--font-sans);
-    font-size: 15px;
-    font-weight: 600;
-    fill: #fff;
-    text-anchor: middle;
-  }
 
-  .loop[data-view='plate'] .loop__plate-label {
-    font-size: 21px;
-  }
 
-  .loop__heat {
-    fill: var(--hot);
-  }
 
   .loop__geo {
     display: flex;

@@ -75,6 +75,15 @@ Only use output the tool has actually produced.
 | `printed-hardware/hair-dryer-mount.jpg` | Delivered. Printed hair dryer mount. |
 | `printed-hardware/detergent-container.jpg` | Delivered. CAD render of a detergent container with lid and scoop. |
 
+## ME 1670 projects
+
+| File | What it should show |
+| --- | --- |
+| `engineering-graphics/cover.jpg` | Shown on the home page. The printed tank or its CAD render. |
+| `engineering-graphics/tank-cad.png` | SOLIDWORKS render of the Leopard 2A8 model. |
+| `engineering-graphics/tank-print.jpg` | The SLS nylon print. |
+| `engineering-graphics/drone-cad.png` | SOLIDWORKS assembly of the drone frame, arms, legs, battery, and seed tank. |
+
 ## Site-wide
 
 | File | Notes |
