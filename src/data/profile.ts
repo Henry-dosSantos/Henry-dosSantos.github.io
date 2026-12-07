@@ -17,38 +17,48 @@ export const experience: ExperienceItem[] = [
     detail: 'Microelectronics and Emerging Technologies Thermal Laboratory, Prof. Yogendra Joshi',
     period: 'Sep 2026 to present',
     points: [
-      { text: 'GT-STAR is a TSMC and Georgia Tech partnership.' },
+      { text: 'GT-STAR is a TSMC-sponsored research fellowship. One of 38 students selected.' },
       { text: 'Research area: liquid cooling for high-heat-flux electronics.' },
       {
-        text: 'Current lab work: cold plate geometry modeling for the ITherm 2027 student design competition.',
+        text: 'Model cold plate geometries in SOLIDWORKS on a 5-person team for the ITherm 2027 student design competition, built around copper additive manufacturing.',
         href: '/projects/itherm-2027/',
       },
       { text: 'Attended ASHRAE and Georgia Tech thermal workshops associated with METTL.' },
     ],
   },
   {
-    role: 'Co-founder',
+    role: 'Co-founder and Vice President',
     org: 'Orbital Initiative at Georgia Tech',
-    period: 'Founded Sep 2026',
+    period: 'Sep 2026 to present',
     points: [
-      { text: 'First undergraduate small-satellite club at Georgia Tech.' },
-      { text: 'Goal: a CubeSat in orbit.' },
-      { text: 'Faculty sponsor: Dr. Lightsey.' },
+      { text: 'First undergraduate satellite club at Georgia Tech. 18 members working toward a CubeSat in orbit.' },
+      { text: 'Advised by Prof. Glenn Lightsey, director of the Space Systems Design Lab.' },
+      { text: 'Started a weekly member-led talk series. Presented on spacecraft thermal control.' },
+      { text: 'Soldered a microsatellite for an upcoming high-altitude balloon flight.' },
+      {
+        text: 'Designed and 3D printed a satellite frame prototype in SOLIDWORKS. Now modeling a 3U CubeSat frame with heat pipe thermal control.',
+      },
     ],
   },
   {
     role: 'Chemistry Teaching Assistant',
     org: 'Georgia State University',
     period: 'Aug 2025 to May 2026',
-    points: [{ text: 'Led 3-hour Principles of Chemistry I lab sections of about 30 students.' }],
+    points: [
+      {
+        text: 'As a first-year student, led weekly 3-hour Principles of Chemistry I labs of about 30 students per section, 3 sections over two semesters.',
+      },
+    ],
   },
   {
-    role: 'Band President and Logistics Lead',
+    role: 'Band President, Logistics Lead, and Fitness Program Founder',
     org: 'Cambridge High School Band',
-    period: 'High school',
+    period: '2023 to 2025',
     points: [
-      { text: 'Logistics lead for a 112-member marching band.' },
-      { text: 'Founded an 80-member band fitness program.' },
+      {
+        text: 'Led an 18-person logistics crew for two seasons in a 112-member marching band that placed in the top half at Bands of America Grand Nationals (2024).',
+      },
+      { text: 'Founded and led an 80-member band fitness program.' },
     ],
   },
 ];
@@ -84,15 +94,17 @@ export const skills: { group: string; items: string[] }[] = [
       'FDM 3D printing (Bambu P1S)',
       'Design for AM',
       'Gasket and sealing design',
+      'Engineering drawings',
+      'Soldering',
     ],
   },
   {
     group: 'Instrumentation',
-    items: ['Arduino DAQ', 'Thermocouples', 'Flow and pressure sensors', 'Calibration'],
+    items: ['Arduino DAQ', 'Thermocouples', 'Flow and pressure sensors', 'Calibration', 'Leak testing'],
   },
   {
     group: 'Programming',
-    items: ['Python', 'MATLAB'],
+    items: ['Python', 'MATLAB', 'Excel', 'Git and GitHub', 'Linux', 'AI coding agents (Claude Code, Devin)'],
   },
 ];
 
