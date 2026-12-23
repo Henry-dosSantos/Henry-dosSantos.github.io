@@ -18,7 +18,7 @@ Static site built with [Astro](https://astro.build). Every push to `main` builds
 ## Add a project
 
 1. Copy an existing file in `src/content/projects/` and rename it. The file name becomes the URL: `my-project.mdx` is served at `/projects/my-project/`.
-2. Edit the block between the `---` lines at the top: `title`, `shortTitle`, `summary`, `status` (`active`, `progress`, `dev`, or `complete`), `statusLabel`, `order` (lower shows first), `context`, `period`, `tools`, and optionally `metrics`. `metrics` is shown as a results table, so add it only for measured values.
+2. Edit the block between the `---` lines at the top: `title`, `shortTitle`, `summary`, `status` (`active`, `progress`, `dev`, or `complete`), `statusLabel`, `order` (lower shows first), `context`, `period`, `tools`, and optionally `result` (one bold line on the home page), `headerImage` with `headerAlt` (image beside the page title, defaults to the cover), and `metrics`. `metrics` is shown as a results table, so add it only for measured values.
 3. Write the body in Markdown under it. `## Heading` lines become the page sections and the "On this page" list.
 4. Commit and push. The entry on the home page and the project page are both generated from that one file.
 
@@ -55,7 +55,7 @@ Photos must have their metadata (EXIF, location) removed before they are added, 
 
 In `src/site.config.mjs`:
 
-- `gpa`: stays `null` until final grades post. Set it to a string to publish it.
+- `gpa`: the Georgia Tech GPA, shown on the home page. Update the string after grades post, or set it to `null` to hide it.
 - `resume`: add `public/Henry-dos-Santos-Resume.pdf` first, then set this to `true`. Check that the PDF has no phone number.
 
 ## Run it locally (optional)

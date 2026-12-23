@@ -1,0 +1,91 @@
+---
+title: Snap-Together Leopard 2A8 Tank Model
+shortTitle: Leopard 2A8 Model
+summary: A 1:103 scale tank I designed in SOLIDWORKS and printed in SLS nylon. The turret spins, the gun pivots, and the tracks snap on, with one screw and no glue.
+result: "First print wobbled. Cutting one clearance from 0.4 to 0.2 mm fixed it."
+status: complete
+statusLabel: Complete, 2 print versions
+order: 7
+coverAlt: "CAD view of the finished tank model with the turret turned, antennas, and detailed tracks"
+context: ME 1670 individual project, Georgia Tech
+period: Fall 2026
+tools:
+  - SOLIDWORKS
+  - SLS nylon printing (Formiga P110)
+  - Snap-fit design
+  - Tolerancing
+  - Engineering drawings
+---
+
+## The design problem
+
+Every part had to fit in a 3 inch box and friction fits were not allowed. A tank needs three kinds of joint: one that spins, one that pivots, and one that stays fixed.
+
+| Joint | Needs to | Design |
+| --- | --- | --- |
+| Turret to hull | Spin 360° | Split peg: 6.4 mm head through a 5.8 mm hole, with a 1.2 mm slot so it can squeeze through |
+| Gun to turret | Pivot up and down | M3 × 25 mm screw and nut, both hidden inside the turret |
+| Track to hull | Stay fixed | Two split pegs per track, 23.6 mm apart, so the track cannot rotate |
+
+<FigureRow cols={2} caption="Proposal sketches: the full assembly, and the parts with their snap connectors.">
+  <Figure
+    src="tank-model/sketch-assembly"
+    alt="Hand sketch of the tank in top, front, and right views with the turret, hull, gun, screw, and track assembly labeled"
+    kind="Sketch"
+    sizes="(min-width: 900px) 25rem, (min-width: 560px) 50vw, 100vw"
+  />
+  <Figure
+    src="tank-model/sketch-parts"
+    alt="Hand sketch of each part: tracks, hull, turret, and main gun, with the mushroom-head connectors labeled"
+    kind="Sketch"
+    sizes="(min-width: 900px) 25rem, (min-width: 560px) 50vw, 100vw"
+  />
+</FigureRow>
+
+## The fit that needed a second print
+
+Every peg snapped in on the first print, but the turret wobbled. Its neck was 5.4 mm in a 5.8 mm hole. That 0.4 mm of clearance is inside the guideline for moving parts, and with the printer's ±0.1 mm accuracy on each surface it could reach 0.6 mm. The neck was also 2.3 mm long in a 2 mm deck, so the turret could tilt.
+
+| Turret neck | First print | Reprint |
+| --- | --- | --- |
+| Diameter | 5.4 mm | 5.6 mm |
+| Clearance in the 5.8 mm hole | 0.4 mm | 0.2 mm |
+| Length | 2.3 mm | 2.1 mm |
+| Result | Spins, wobbles | Spins, no wobble |
+
+Going to 0.2 mm was below the recommended range for a moving joint, so the turret might not have gone in at all. I took the risk because the worst-case printer error would only just close the gap. It still snapped in by hand.
+
+The lesson: a clearance guideline assumes a joint long enough to guide itself. One short peg in a thin deck has almost nothing holding it straight.
+
+<FigureRow cols={2} caption="CAD of the first print, and the reprint with the tighter turret neck, antennas, and more track detail.">
+  <Figure
+    src="tank-model/version-1"
+    alt="CAD view of the first version of the tank with smooth tracks and no antennas"
+    kind="CAD"
+    sizes="(min-width: 900px) 25rem, (min-width: 560px) 50vw, 100vw"
+  />
+  <Figure
+    src="tank-model/version-2"
+    alt="CAD view of the second version with antennas, side grilles, and detailed track links"
+    kind="CAD"
+    sizes="(min-width: 900px) 25rem, (min-width: 560px) 50vw, 100vw"
+  />
+</FigureRow>
+
+## Results against the goals
+
+| Goal | Result |
+| --- | --- |
+| Turret turns 360° | Yes, with no wobble on the reprint |
+| Tracks attach and do not wobble | Yes |
+| Gun moves about 20° up and 7° down | About 30° up and 10° down, with no contact |
+| Holds together when handled | Yes, including upside down |
+
+All five parts use about 1.85 in³ of nylon against a 4 in³ limit. A fixed 25 mm screw also set the turret width: hiding both the head and the nut meant widening it from 25.6 to 28.6 mm.
+
+<Figure
+  src="tank-model/assembly-drawing"
+  alt="Assembly drawing of the tank with top, front, and side views and a small isometric view"
+  kind="Drawing"
+  caption="Assembly drawing of the final version."
+/>

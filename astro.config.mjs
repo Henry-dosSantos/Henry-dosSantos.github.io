@@ -6,6 +6,8 @@ import { site } from './src/site.config.mjs';
 export default defineConfig({
   site: site.url,
   compressHTML: true,
+  // The ME 1670 page was split into two project pages.
+  redirects: { '/projects/engineering-graphics': '/projects/tree-drone/' },
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [mdx(), sitemap()],
   fonts: [

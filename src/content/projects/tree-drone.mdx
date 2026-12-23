@@ -1,0 +1,79 @@
+---
+title: TREE, a Seed-Planting Reforestation Drone
+shortTitle: TREE Drone
+summary: A four-rotor drone designed to carry seeds into terrain that is hard to reach on foot and fire them into the ground. I designed the body, arms, batteries, and seed tank on a 4-person team.
+result: "Full SOLIDWORKS assembly with exploded views, part drawings, and assembly instructions."
+status: complete
+statusLabel: Design complete
+order: 3
+coverAlt: "Render of the drone parked in grass: a green body with a silver seed tank on top, four arms with three-blade propellers, and landing skids"
+context: ME 1670 team project, Georgia Tech
+period: Oct to Dec 2026
+role: Body, arms, motors, batteries, seed tank, and hoses
+tools:
+  - SOLIDWORKS
+  - SOLIDWORKS Visualize
+  - Engineering drawings
+  - Assembly design
+---
+
+## What it is
+
+TREE stands for Terrain Reforestation Environmental Engine. Seeds ride in a tank on top of the body, travel through a hose along a jointed arm, and leave through a shooter at the end of the arm, driven by a gas tank under the body. A camera and headlight sit in the nose, and spring-cushioned legs carry the landing skids.
+
+This is a CAD design. No physical drone was built.
+
+<FigureRow cols={2} caption="Seeding over cleared ground, seen from above and from below. The brown spheres are seed balls leaving the shooter. Renders made by the team in SOLIDWORKS Visualize.">
+  <Figure
+    src="tree-drone/seeding-above"
+    alt="Render of the drone hovering over cleared ground with stumps and logs while seed balls drop from the shooter arm"
+    kind="Render"
+    sizes="(min-width: 900px) 25rem, (min-width: 560px) 50vw, 100vw"
+  />
+  <Figure
+    src="tree-drone/seeding-below"
+    alt="Render of the drone from below against the sky, with a line of seed balls falling from the shooter"
+    kind="Render"
+    sizes="(min-width: 900px) 25rem, (min-width: 560px) 50vw, 100vw"
+  />
+</FigureRow>
+
+## My part: the body
+
+The team split the drone into four subassemblies: body, shooter and arm, legs, and camera. Mine was the body, which every other subassembly bolts to. I shared its reference planes and mounting locations early so the others could design against them.
+
+| Part | Qty | How it attaches |
+| --- | --- | --- |
+| Body | 1 | 24 × 12 × 5 in shell, 0.12 in walls |
+| Arm | 4 | Two socket head screws each, one arm per corner of the top plate |
+| Motor | 4 | On the outer end of each arm |
+| Seed tank | 1 | Four mounting tabs, screwed through the top plate |
+| Tank lid | 1 | Hinged on one screw, held shut in flight by two magnets |
+| Battery | 2 | Slide into the open rear bay, side by side |
+
+<Figure
+  src="tree-drone/body-exploded"
+  alt="Exploded drawing of the body subassembly with numbered balloons and a parts list of 12 items: screws, tank lid, hex nut, seed tank, motor, arm, body, two batteries, and magnets"
+  kind="Drawing"
+  caption="Exploded view of the body subassembly, from my drawing set."
+/>
+
+<Figure
+  src="tree-drone/body-drawing"
+  alt="Dimensioned drawing of the body shell with top, side, front, and bottom views. The top plate is 24 by 12 inches and the shell is 5 inches deep."
+  kind="Drawing"
+  caption="Body shell drawing. Dimensions in inches."
+/>
+
+## What had to fit together
+
+- **Skids and shooter arm.** The top view located the motors, but only the front view showed how the skids could crowd the planting arm. The team used the underside of the body as the common reference for both.
+- **Refilling.** The tank opening faces up and its lid swings on a single hinge screw, so the tank can be filled without taking anything off the drone.
+- **Batteries.** The rear bay is open so both packs slide straight in and out.
+
+<Figure
+  src="tree-drone/landed"
+  alt="Side render of the drone resting on its skids in a dry field with the jointed shooter arm extended forward"
+  kind="Render"
+  caption="Landed, with the jointed arm and shooter extended forward."
+/>

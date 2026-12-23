@@ -98,7 +98,12 @@
   }
 
   .prose td {
-    min-width: 9rem;
+    min-width: 5.25rem;
+    padding-right: 1rem;
+  }
+
+  .prose td:last-child {
+    padding-right: 0;
   }
 
   .prose td:first-child {
@@ -118,4 +123,17 @@
 .prose .pending {
   font-weight: 700;
   color: var(--heat);
+}
+
+/* Two charts side by side. */
+.prose .pair {
+  display: grid;
+  gap: 2rem;
+  margin-block: 2rem;
+}
+
+@media (min-width: 720px) {
+  .prose .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

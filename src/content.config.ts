@@ -19,6 +19,11 @@ const projects = defineCollection({
     order: z.number(),
     // Alt text for the home page cover image (src/assets/projects/<id>/cover.*). Empty if unset.
     coverAlt: z.string().optional(),
+    // Image beside the title on the project page, as "<project-id>/<name>". Defaults to the cover.
+    headerImage: z.string().optional(),
+    headerAlt: z.string().optional(),
+    // One line under the title on the home page: the result or the hard number.
+    result: z.string().optional(),
     // The flagship entry spans the full width on the home page. Use for one project.
     flagship: z.boolean().default(false),
     context: z.string(),

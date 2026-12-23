@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import TestLoop from '../components/TestLoop.astro';
 import ProjectEntry from '../components/ProjectEntry.astro';
 import Geometries from '../components/Geometries.astro';
+import RangeChart from '../components/RangeChart.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../site.config.mjs';
 import { experience, education, focus, skills, sideBuilds } from '../data/profile';
@@ -41,6 +42,24 @@ const others = projects.filter((p) => p !== flagship);
         <TestLoop />
       </div>
       </div>
+      <dl class="facts">
+        <div>
+          <dt>Studying</dt>
+          <dd>B.S. Mechanical Engineering, Georgia Tech, May 2029{site.gpa && `. GPA ${site.gpa}/4.00`}</dd>
+        </div>
+        <div>
+          <dt>Research</dt>
+          <dd>METTL lab. GT-STAR Fellow, 1 of 38 selected for the TSMC-sponsored program</dd>
+        </div>
+        <div>
+          <dt>Building</dt>
+          <dd>An instrumented cold plate test loop, and a cold plate for the ITherm 2027 competition</dd>
+        </div>
+        <div>
+          <dt>Looking for</dt>
+          <dd>Thermal and mechanical engineering internships in electronics and data center cooling</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
@@ -59,7 +78,21 @@ const others = projects.filter((p) => p !== flagship);
         )
       }
       <ul class="pj-list">
-        {others.map((entry) => <ProjectEntry entry={entry} />)}
+        {
+          others.map((entry) => (
+            <ProjectEntry entry={entry}>
+              {entry.id === 'cubesat-thermal' && <RangeChart slot="art" compact />}
+              {entry.id === 'cold-plate-optimizer' && (
+                <ol class="steps" slot="art">
+                  <li>Generate</li>
+                  <li>Simulate</li>
+                  <li>Optimize</li>
+                  <li>Output</li>
+                </ol>
+              )}
+            </ProjectEntry>
+          ))
+        }
       </ul>
 
       <h3 class="side__h">Side builds</h3>
@@ -109,14 +142,16 @@ const others = projects.filter((p) => p !== flagship);
             <div>
               <dt>Georgia Tech GPA</dt>
               <dd>
-                {
-                  site.gpa ? (
-                    <span class="num">{site.gpa}</span>
-                  ) : (
-                    <span class="edu__pending">Pending. Fall 2026 final grades have not posted.</span>
-                  )
-                }
+                <span class="num">{site.gpa}/4.00</span>. {education.honors}
               </dd>
+            </div>
+            <div>
+              <dt>Coursework</dt>
+              <dd>{education.courses}</dd>
+            </div>
+            <div>
+              <dt>Spring 2027</dt>
+              <dd>{education.next}</dd>
             </div>
             <div>
               <dt>Transfer</dt>
@@ -145,6 +180,9 @@ const others = projects.filter((p) => p !== flagship);
             <div class="sk__row">
               <dt>{s.group}</dt>
               <dd>{s.items.join(', ')}</dd>
+              <dd class="sk__used">
+                {s.used.map((u) => <a href={u.href}>{u.text}</a>)}
+              </dd>
             </div>
           ))
         }
@@ -185,7 +223,7 @@ const others = projects.filter((p) => p !== flagship);
   }
 
   .hero__name {
-    font-size: clamp(2.6rem, 7.5vw, 4.75rem);
+    font-size: clamp(2.6rem, 9.2vw, 6.75rem);
     font-weight: 800;
     font-stretch: 122%;
     line-height: 1;
@@ -196,9 +234,9 @@ const others = projects.filter((p) => p !== flagship);
     max-width: 30ch;
     margin-top: 0;
     text-wrap: balance;
-    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
-    font-weight: 600;
-    line-height: 1.3;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 650;
+    line-height: 1.2;
   }
 
   .hero__sub {
@@ -226,8 +264,53 @@ const others = projects.filter((p) => p !== flagship);
     padding-block: clamp(3rem, 6vw, 4.5rem);
   }
 
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1.25rem 2rem;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .facts dt {
+    font-size: 0.9375rem;
+    font-weight: 650;
+    color: var(--gold-light);
+  }
+
+  .facts dd {
+    margin: 0.3rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
   .pj-list {
-    margin-top: 3rem;
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
+    margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  @media (min-width: 720px) {
+    .pj-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .steps {
+    display: grid;
+    align-content: center;
+    height: 100%;
+    padding: 1.5rem clamp(1.5rem, 4vw, 2.5rem);
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+    font-weight: 800;
+    font-stretch: 118%;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  .steps li:last-child {
+    color: var(--gold-light);
   }
 
   .side__h {
@@ -350,11 +433,6 @@ const others = projects.filter((p) => p !== flagship);
     font-size: 0.9375rem;
   }
 
-  .edu__pending {
-    font-weight: 650;
-    color: var(--heat);
-  }
-
   .sk {
     margin: 0;
   }
@@ -368,7 +446,7 @@ const others = projects.filter((p) => p !== flagship);
 
   @media (min-width: 760px) {
     .sk__row {
-      grid-template-columns: 14rem 1fr;
+      grid-template-columns: 12rem minmax(0, 1fr) 15rem;
     }
   }
 
@@ -378,6 +456,14 @@ const others = projects.filter((p) => p !== flagship);
 
   .sk__row dd {
     margin: 0;
+  }
+
+  .sk__used {
+    display: grid;
+    gap: 0.2rem;
+    justify-items: start;
+    align-content: start;
+    font-size: 0.9375rem;
   }
 
   .contact {
@@ -394,7 +480,7 @@ const others = projects.filter((p) => p !== flagship);
   .contact__mail {
     display: inline-block;
     margin-top: 1.5rem;
-    font-size: clamp(1.4rem, 4.4vw, 2.6rem);
+    font-size: clamp(1.1rem, 5.4vw, 2.6rem);
     font-weight: 800;
     font-stretch: 112%;
     letter-spacing: -0.02em;

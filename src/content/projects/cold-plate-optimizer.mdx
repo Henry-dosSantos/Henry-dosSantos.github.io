@@ -4,7 +4,7 @@ shortTitle: Cold Plate Optimizer
 summary: Software to generate cold plate geometries, run OpenFOAM CFD on them, and select designs from a Pareto front. I conceived and directed it. It is built with AI coding assistance and is still in development.
 status: dev
 statusLabel: In development
-order: 3
+order: 5
 context: Started at the Cognition x HackerHouse hackathon, team of 4
 period: Oct 2026 to present
 role: Concept and technical direction
@@ -37,22 +37,14 @@ Designs from this tool have not yet been tested on hardware. The plan is to buil
 
 ## Interface
 
-The intended interface is simple and minimal.
+The user states the heat sources and limits in a chat, and the tool returns the three designs. The hackathon demo ran on prepared data, so I am not publishing its numbers or screenshots as results.
 
-<Figure
-  src="cold-plate-optimizer/ui"
-  alt="Screenshot of the application interface"
-  kind="Screenshot"
-/>
+## Why there is no single best design
 
-<Figure
-  src="cold-plate-optimizer/geometries"
-  alt="Example generated geometries: pin fin, straight channel, gyroid, and organic"
-  kind="Render"
-/>
+A cold plate that runs cooler usually costs more pressure drop, so there is no single best design. A Pareto front keeps every design that cannot be improved on one measure without giving up the other. Picking three points on it, lowest temperature, lowest pressure drop, and a balance, turns a long list of runs into a choice an engineer can defend.
 
-<Figure
-  src="cold-plate-optimizer/pareto"
-  alt="Example Pareto front with the temperature-optimized, pressure-optimized, and balanced designs marked"
-  kind="Plot"
-/>
+## Next steps
+
+- Replace the reduced-order model with OpenFOAM runs for each candidate.
+- Check the solver against the measured straight-channel baseline from the [testbed](/projects/cold-plate-testbed/) before trusting it on new shapes.
+- Print and test a design the tool selects.
