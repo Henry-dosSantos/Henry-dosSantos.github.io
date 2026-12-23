@@ -1,0 +1,119 @@
+---
+// Safe operating temperature ranges from Henry's Nov 16, 2026 GTOI talk on CubeSat thermal control.
+// "compact" is the home page version: drawn on black, no caption.
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+
+const rows = [
+  { name: 'Batteries', lo: 0, hi: 15 },
+  { name: 'Star tracker', lo: 0, hi: 30 },
+  { name: 'Power electronics', lo: -10, hi: 50 },
+  { name: 'Computer', lo: -20, hi: 60 },
+  { name: 'Camera', lo: -35, hi: 60 },
+  { name: 'Exterior surface', lo: -130, hi: 100, swing: true },
+];
+
+const W = 600;
+const H = 400;
+const m = { l: 206, r: 24, t: 24, b: 56 };
+const x = (t: number) => m.l + ((t + 150) / 270) * (W - m.l - m.r);
+const row = (H - m.t - m.b) / rows.length;
+const label = rows.map((r) => `${r.name} ${r.lo} to ${r.hi} °C`).join('; ');
+---
+
+<figure class:list={['rc', compact && 'rc--compact']}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Temperature ranges: ${label}`}>
+    {
+      [-150, -100, -50, 0, 50, 100].map((t) => (
+        <>
+          <line class="rc__grid" x1={x(t)} x2={x(t)} y1={m.t} y2={H - m.b} />
+          <text x={x(t)} y={H - m.b + 22} text-anchor="middle">
+            {t < 0 ? `−${-t}` : t}
+          </text>
+        </>
+      ))
+    }
+    <text x={(m.l + W - m.r) / 2} y={H - 8} text-anchor="middle">Temperature (°C)</text>
+    {
+      rows.map((r, i) => (
+        <g>
+          <title>{`${r.name}: ${r.lo} to ${r.hi} °C`}</title>
+          <rect x="0" y={m.t + i * row} width={W} height={row} fill="transparent" />
+          <text class="rc__name" x={m.l - 14} y={m.t + (i + 0.5) * row + 5} text-anchor="end">
+            {r.name}
+          </text>
+          <rect class:list={['rc__bar', r.swing && 'rc__bar--swing']} x={x(r.lo)} y={m.t + (i + 0.5) * row - 9} width={x(r.hi) - x(r.lo)} height="18" rx="4" />
+        </g>
+      ))
+    }
+  </svg>
+  {
+    !compact && (
+      <figcaption>
+        Gold: safe operating range of the part. Orange: the swing an exterior surface sees between sun and shadow in
+        orbit. Typical values from my talk; limits vary by part.
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .rc {
+    max-width: 44rem;
+    margin: 2rem 0;
+  }
+
+  .rc--compact {
+    max-width: none;
+    height: 100%;
+    margin: 0;
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+  }
+
+  text {
+    font-size: 17px;
+    fill: var(--fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Keeps chart text at 13px or more when the drawing is scaled down. */
+  @media (max-width: 480px) {
+    text {
+      font-size: 22px;
+    }
+  }
+
+  .rc__name {
+    font-weight: 650;
+    fill: var(--fg);
+  }
+
+  .rc__grid {
+    stroke: var(--line);
+  }
+
+  .rc__bar {
+    fill: var(--gold);
+  }
+
+  .rc__bar--swing {
+    fill: var(--heat);
+  }
+
+  .rc--compact .rc__bar--swing {
+    fill: var(--hot);
+  }
+
+  figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+    color: var(--fg-muted);
+  }
+</style>

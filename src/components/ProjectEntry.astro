@@ -52,19 +52,22 @@ const flagship = data.flagship;
       </div>
     </article>
   ) : (
-    <li class="pe pe--row">
-      <div>
-        <h3 class="pe__title pe__title--row" style={`view-transition-name:title-${id}`}>
-          <a href={`/projects/${id}/`}>{data.title}</a>
-        </h3>
-        <p class="pe__sum">{data.summary}</p>
-      </div>
-      <div class="pe__side">
-        {cover && <Image class="pe__thumb" src={cover} alt={data.coverAlt ?? ''} widths={[480, 800]} sizes="15rem" loading="lazy" />}
-        <p class="pe__status">{data.statusLabel}</p>
-        <p class="muted">{data.context}</p>
-        {data.tools.length > 0 && <p class="muted pe__tools">{data.tools.join(', ')}</p>}
-      </div>
+    <li class="pe">
+      <a class="pe__art on-black" href={`/projects/${id}/`} tabindex="-1" aria-hidden={cover ? 'true' : undefined}>
+        {cover ? (
+          <Image class="pe__img" src={cover} alt="" widths={[480, 800, 1200]} sizes="(min-width: 1120px) 540px, (min-width: 720px) 48vw, 100vw" loading="lazy" style={`view-transition-name:cover-${id}`} />
+        ) : (
+          <slot name="art" />
+        )}
+      </a>
+      <h3 class="pe__title pe__title--tile" style={`view-transition-name:title-${id}`}>
+        <a href={`/projects/${id}/`}>{data.title}</a>
+      </h3>
+      <p class="pe__sum">{data.summary}</p>
+      {data.result && <p class="pe__result">{data.result}</p>}
+      <p class="pe__foot muted">
+        {data.statusLabel}. {data.context}.
+      </p>
     </li>
   )
 }
@@ -142,38 +145,46 @@ const flagship = data.flagship;
     color: var(--fg-muted);
   }
 
-  .pe--row {
-    display: grid;
-    gap: 1.25rem 3rem;
-    padding-block: 1.75rem;
-    border-top: 1px solid var(--line);
+  .pe__art {
+    display: block;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: var(--r-sm);
+    text-decoration: none;
   }
 
-  @media (min-width: 760px) {
-    .pe--row {
-      grid-template-columns: minmax(0, 1fr) 15rem;
-    }
+  .pe__art:hover {
+    color: var(--fg);
   }
 
-  .pe--row .pe__sum {
-    max-width: 62ch;
+  .pe__art:has(.pe__img) {
+    outline: 1px solid rgb(0 0 0 / 0.16);
+    outline-offset: -1px;
+  }
+
+  .pe__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pe__title--tile {
+    margin-top: 1.1rem;
+    font-size: clamp(1.35rem, 2.2vw, 1.6rem);
+    font-weight: 800;
+  }
+
+  .pe__title--tile + .pe__sum {
     margin-top: 0.6rem;
   }
 
-  .pe__side {
+  .pe__result {
+    margin-top: 0.6rem;
+    font-weight: 650;
+  }
+
+  .pe__foot {
+    margin-top: 0.6rem;
     font-size: 0.9375rem;
-  }
-
-  .pe__thumb {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    margin-bottom: 0.75rem;
-    object-fit: cover;
-    border-radius: var(--r-sm);
-  }
-
-  .pe__tools {
-    margin-top: 0.4rem;
-    font-size: 0.875rem;
   }
 </style>

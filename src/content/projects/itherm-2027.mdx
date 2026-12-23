@@ -1,12 +1,13 @@
 ---
 title: ITherm 2027 Student Cold Plate Design Competition
 shortTitle: ITherm 2027 Cold Plate
-summary: "5-person METTL team designing a cold plate for the ITherm 2027 student design competition. I model the cold plate geometry. Competition limits: GPU ≤ 100 °C, HBM ≤ 70 °C, pressure drop ≤ 4 psi. The team is also machining and testing a prototype."
+summary: "5-person METTL team designing a cold plate for the ITherm 2027 student design competition. I model the cold plate geometry. Competition limits: GPU ≤ 100 °C, HBM ≤ 70 °C, pressure drop ≤ 4 psi."
 status: progress
-statusLabel: In progress, due Jan 4, 2027
+statusLabel: In progress
 order: 2
+result: "Submission due Jan 4, 2027. Results are published after that."
 coverAlt: CAD render of a copper cold plate base with pin fins and a central spiral
-context: METTL lab research, assigned by Prof. Yogendra Joshi
+context: METTL lab research with Prof. Yogendra Joshi
 period: Design files and white paper due Jan 4, 2027
 role: Modeling the cold plate geometry
 tools:
@@ -47,22 +48,15 @@ Methods and tools: topology optimization, SOLIDWORKS and Fusion 360 for CAD, ANS
 
 ## Fin layouts
 
-Two fin layouts from the geometry work, both still in progress.
+Two early fin layouts from the geometry work. The design has moved on since these were drawn.
 
-<FigureRow cols={2} caption="CAD renders of the two layouts on the copper base: pin fins with curved walls around a central spiral, and straight fins.">
-  <Figure
-    src="itherm-2027/render-pin-fin"
-    alt="CAD render of a square copper base plate with four blocks of pin fins around a central pin-fin region enclosed by spiral walls, and bolt holes around the edge"
-    kind="CAD render"
-    sizes="(min-width: 900px) 25rem, (min-width: 560px) 50vw, 100vw"
-  />
-  <Figure
-    src="itherm-2027/render-straight-fin"
-    alt="CAD render of a square copper base plate with blocks of straight fins: one central block and four outer blocks, with curved walls between them"
-    kind="CAD render"
-    sizes="(min-width: 900px) 25rem, (min-width: 560px) 50vw, 100vw"
-  />
-</FigureRow>
+<Figure
+  src="itherm-2027/render-straight-fin"
+  alt="CAD render of a square copper base plate with blocks of straight fins: one central block and four outer blocks, with curved walls between them"
+  kind="CAD render"
+  caption="The straight-fin layout on the copper base. The pin-fin layout, with curved walls around a central spiral, is at the top of this page."
+  narrow
+/>
 
 <FigureRow cols={2} caption="Top views of the same two layouts. The two GPUs sit in the middle, with four HBM stacks above and four below. Coolant enters at the top and bottom edges and leaves through the outlet slot across the middle.">
   <Figure
@@ -81,29 +75,8 @@ Two fin layouts from the geometry work, both still in progress.
 
 ## Prototype and test
 
-The team is machining a physical prototype at Georgia Tech's Montgomery Machining Mall and testing it. The design will be backed by measured data, not simulation alone.
+The team plans to build and test a prototype, so the design is backed by measured data as well as simulation.
 
-## Results
+## Poster
 
-Each item below is held until after the Jan 4, 2027 submission and team approval.
-
-<Figure
-  src="itherm-2027/cfd-results"
-  alt="CFD results: temperature and pressure fields against the competition limits"
-  kind="CFD result"
-  hold
-/>
-
-<Figure
-  src="itherm-2027/prototype"
-  alt="Machined prototype"
-  kind="Photo"
-  hold
-/>
-
-<Figure
-  src="itherm-2027/test-data"
-  alt="Measured temperature and pressure drop from prototype testing"
-  kind="Test data"
-  hold
-/>
+I presented a poster on an early spiral concept at Georgia Tech's Workshop on Energy Efficient Thermal Management at Chip Scale for Heterogeneous Integration in November 2026.

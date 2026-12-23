@@ -1,0 +1,81 @@
+---
+title: CubeSat Thermal Control at Orbital Initiative
+shortTitle: CubeSat Thermal Control
+summary: I co-founded Georgia Tech's first undergraduate satellite club and work on how a small satellite keeps its batteries and electronics in range with no air to cool them.
+result: "18 members. 3U frame modeled. Heat pipe work planned for early 2027."
+status: progress
+statusLabel: In progress
+order: 4
+context: Orbital Initiative at Georgia Tech, co-founder and vice president
+period: Sep 2026 to present
+role: Co-founder and vice president
+tools:
+  - SOLIDWORKS
+  - 3D printing
+  - Soldering
+  - Spacecraft thermal control
+---
+
+import RangeChart from '../../components/RangeChart.astro';
+
+## The club
+
+Orbital Initiative is an undergraduate club that designs and builds small satellites. It has 18 members and is advised by Prof. Glenn Lightsey, director of the Space Systems Design Lab. The long-term goal is a CubeSat in orbit. I co-founded it in September 2026 and started its weekly member-led talks.
+
+## The thermal problem
+
+There is no air in orbit, so fans and ordinary heat sinks do nothing. Heat has to travel through solid parts to an outside surface and leave as radiation. A CubeSat also has little mass, so its temperature changes quickly, and little area for radiators.
+
+<RangeChart />
+
+The batteries have the narrowest range and the outside of the satellite has the widest swing. Closing that gap is the thermal design.
+
+## Heat in and heat out
+
+| Source | Typical value |
+| --- | --- |
+| Direct sunlight | ≈ 1,367 W/m² |
+| Sunlight reflected off Earth | ≈ 18 to 57% of incoming sunlight |
+| Infrared from Earth | ≈ 218 to 275 W/m² |
+| Internal electronics | Set by the mission |
+
+A radiator sheds heat with the fourth power of its absolute temperature, so running it warmer pays off quickly:
+
+<p class="eq">q(50 °C) / q(0 °C) = (323 / 273)⁴ = 1.96</p>
+
+A radiator at 50 °C sheds about twice the heat of the same radiator at 0 °C.
+
+## Options I compared
+
+I presented these to the club in November 2026.
+
+| Method | What it does | Power needed |
+| --- | --- | --- |
+| Surface coatings | Reflect sunlight and radiate heat | None |
+| Insulation blankets | Slow heat gain and loss. Little room for them on a CubeSat | None |
+| Heat pipes | Carry heat from a hot part to a radiator | None |
+| Thermal straps | Conduct heat from a part to the structure | None |
+| Film heaters | Keep batteries above their minimum | Yes |
+| Small pumped loops | Move liquid between hot parts and a radiator | Yes |
+
+Heat pipes stand out for a 3U satellite because they move heat to a radiator with no power and no moving parts.
+
+## Do vapor chambers still work without gravity?
+
+A vapor chamber is a flat, sealed heat spreader. Liquid boils over the hot spot, and a wick pulls it back after it condenses. I looked at whether that still works in orbit for a second talk in December 2026.
+
+The capillary length is the size below which surface tension beats gravity. For water at 20 °C:
+
+<p class="eq">ℓ = √(σ / ρg) = √(0.0728 / (998 × 9.81)) = 2.7 mm on Earth, and 2.7 m at 10⁻⁶ g</p>
+
+In orbit, surface tension decides where the liquid sits and the wick never has to pump uphill, so on paper the chamber works in any orientation. I found no published orbital performance data for a flat, wicked vapor chamber. The bench test I proposed to the club compares one with a copper plate at three tilt angles.
+
+## Hardware so far
+
+- Designed and 3D printed a satellite frame prototype in SOLIDWORKS.
+- Modeled a 3U CubeSat frame with the team.
+- Soldered a microsatellite for an upcoming high-altitude balloon flight.
+
+## Next steps
+
+Heat pipe thermal control for the 3U frame is planned for early 2027. Nothing has been sized or tested yet.

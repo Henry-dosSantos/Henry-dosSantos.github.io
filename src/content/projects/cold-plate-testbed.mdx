@@ -6,6 +6,8 @@ status: active
 statusLabel: Ongoing, baseline tested
 order: 1
 coverAlt: "The testbed on a bench: a laptop logging the DAQ output, a bench power supply, the DAQ wiring, the pump and reservoir, the cold plate, and the radiator"
+headerImage: cold-plate-testbed/cold-plate-assembly
+headerAlt: "Assembled cold plate: a gray printed ASA channel body bolted to the copper base plate, with two push-to-connect fittings on top"
 flagship: true
 context: Self-directed project
 period: Ongoing
@@ -21,9 +23,9 @@ metrics:
   - value: 0.36–0.37
     unit: K/W
     label: Thermal resistance across a 40 to 100 W sweep, held within 3.3%
-  - value: 98–105
-    unit: '%'
-    label: Energy balance closure after a thermocouple offset correction
+  - value: 403–420
+    unit: Re
+    label: Laminar flow at 824 to 858 mL/min
   - value: ±2.8
     unit: '%'
     label: Uncertainty on thermal resistance (k = 1)
@@ -34,6 +36,7 @@ repo: cold-plate-testbed
 ---
 
 import Geometries from '../../components/Geometries.astro';
+import PowerChart from '../../components/PowerChart.astro';
 
 ## Purpose
 
@@ -62,12 +65,14 @@ The testbed compares 4 cold plate channel geometries for high-heat-flux electron
 | Pressure drop | Honeywell differential pressure sensor |
 | Logging | Arduino Mega at 1 Hz |
 
-<Figure
-  src="cold-plate-testbed/loop-diagram"
-  alt="Loop diagram showing component order and the location of each thermocouple, the flow sensor, and the pressure taps"
-  kind="Diagram"
-  caption="Coolant loop and sensor locations."
-/>
+### Where each thermocouple sits
+
+| Sensor | Location |
+| --- | --- |
+| Heater block | Inserted 10 mm into the copper block |
+| Copper plate | Taped with Kapton to the edge of the base plate |
+| Inlet and outlet | In the main coolant line on each side of the plate, sealed with RTV |
+| Ambient | Room air |
 
 <Figure
   src="cold-plate-testbed/channel-body-outside"
@@ -77,21 +82,16 @@ The testbed compares 4 cold plate channel geometries for high-heat-flux electron
   narrow
 />
 
-<FigureRow cols={3} caption="The assembled cold plate, with push-to-connect fittings on the two G1/4 bulkheads; the copper base plate, seen from below; and a printed serpentine channel body, channel side, with the gasket bead.">
-  <Figure
-    src="cold-plate-testbed/cold-plate-assembly"
-    alt="Assembled cold plate: a gray printed ASA channel body bolted to the copper base plate, with two push-to-connect fittings on top"
-    sizes="(min-width: 900px) 17rem, 34vw"
-  />
+<FigureRow cols={2} caption="The copper base plate, seen from below, and a printed serpentine channel body, channel side, with the gasket bead.">
   <Figure
     src="cold-plate-testbed/copper-base"
     alt="Underside of the cold plate: the copper base plate with the ends of the eight bolts"
-    sizes="(min-width: 900px) 17rem, 34vw"
+    sizes="(min-width: 900px) 25rem, (min-width: 560px) 50vw, 100vw"
   />
   <Figure
     src="cold-plate-testbed/printed-serpentine-body"
     alt="Printed ASA serpentine channel body seen from the channel side, with a black gasket bead around the cavity and a bulkhead fitting at each end"
-    sizes="(min-width: 900px) 17rem, 34vw"
+    sizes="(min-width: 900px) 25rem, (min-width: 560px) 50vw, 100vw"
   />
 </FigureRow>
 
@@ -112,7 +112,7 @@ The testbed compares 4 cold plate channel geometries for high-heat-flux electron
 
 | Parameter | Value |
 | --- | --- |
-| Channels | 9, each 3 × 5 mm |
+| Channels | 9, each 3 × 5 × 57 mm |
 | Hydraulic diameter | 3.75 mm |
 | Flow rate | ≈ 840 mL/min |
 | Reynolds number | ≈ 400 to 420, laminar |
@@ -121,26 +121,68 @@ The testbed compares 4 cold plate channel geometries for high-heat-flux electron
 
 <p class="eq">D<sub>h</sub> = 4A / P = 4(3 × 5) / (2(3 + 5)) = 3.75 mm</p>
 
+### Measured data
+
+| Power (W) | Inlet (°C) | Outlet (°C) | Heater block (°C) | Copper plate (°C) | Room (°C) | Flow (mL/min) | R (K/W) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 40 | 27.60 | 28.85 | 42.53 | 31.36 | 23.92 | 823.7 | 0.358 |
+| 60 | 29.78 | 31.05 | 52.59 | 35.06 | 24.24 | 835.0 | 0.370 |
+| 80 | 31.89 | 33.48 | 61.91 | 38.42 | 23.16 | 849.9 | 0.365 |
+| 100 | 33.03 | 34.97 | 70.48 | 40.59 | 22.52 | 858.2 | 0.365 |
+
+<p class="eq">R = (T<sub>block</sub> − (T<sub>in</sub> + T<sub>out</sub>) / 2) / P<br />At 100 W: (70.48 − 34.00) / 100 = 0.365 K/W</p>
+
+<div class="pair">
+  <PowerChart
+    title="Thermal resistance, block to coolant (K/W)"
+    points={[{ x: 40, y: 0.358 }, { x: 60, y: 0.37 }, { x: 80, y: 0.365 }, { x: 100, y: 0.365 }]}
+    yMax={0.5}
+    yStep={0.1}
+    digits={3}
+    tickDigits={1}
+    err={0.028}
+    caption="Error bars are ±2.8%, the uncertainty calculated at 100 W."
+  />
+  <PowerChart
+    title="Heat picked up by the coolant, as a share of heater power"
+    points={[{ x: 40, y: 177 }, { x: 60, y: 122 }, { x: 80, y: 116 }, { x: 100, y: 115 }]}
+    yMax={200}
+    yStep={50}
+    unit="%"
+    kind="bar"
+    ref={{ y: 100, label: 'The black line is 100%, the physical limit.' }}
+    caption="Uncorrected readings."
+  />
+</div>
+
 Thermal resistance stayed between 0.36 and 0.37 K/W at all four power levels, a spread of 3.3%. At a fixed geometry and flow rate, thermal resistance should not depend on power, so a flat result is a consistency check on the rig and not a performance claim.
 
-<Figure
-  src="cold-plate-testbed/rth-vs-power"
-  alt="Line chart of thermal resistance against heater input power for the straight-channel baseline. The four points, at 40, 60, 80 and 100 W, lie between 0.36 and 0.37 K/W."
-  kind="Plot"
-  caption="Measured thermal resistance across the power sweep, calculated as (heater block temperature − mean of inlet and outlet coolant temperature) / heater power setpoint."
-  narrow
-/>
+The energy balance does not close yet. The coolant appears to carry away more heat than the heater puts in, which is impossible, so at least one reading is off. The analysis section below covers the likely cause.
 
-<span class="pending">Pending:</span> Per-condition values, thermocouple locations, and the raw logs will be published in the repository.
+## Predicting the other geometries
+
+Before testing more plates, I ran the same Reynolds, Nusselt, and pressure drop relations on three of the planned geometries at 840 mL/min. These are hand calculations, not test results.
+
+| Geometry | Parallel paths | Velocity (m/s) | Re | h (W/m²K) | Friction ΔP |
+| --- | --- | --- | --- | --- | --- |
+| Straight | 9 | 0.104 | 425, laminar | 1,390 | ≈ 12 Pa |
+| Serpentine | 1 | 0.933 | 3,823, turbulent | 5,510 | ≈ 5,800 Pa |
+| High-density | 20 | 0.047 | 191, laminar | 1,050 | ≈ 5 Pa |
+
+The serpentine coefficient is about 4 times higher, but all of its flow goes through one channel at 9 times the velocity. Testing at equal flow rate would have measured speed and called it geometry. The test plan now compares the plates at matched pumping power.
 
 ## What the analysis caught
 
-<Finding title="A 0.187 K thermocouple offset in the energy balance">
-  Log statistics showed a 0.187 K offset between a thermocouple pair. With that offset corrected, the energy balance closes to about 98 to 105%.
+<Finding title="The energy balance does not close, and a thermocouple offset is the likely cause">
+  At 60, 80, and 100 W, the outlet minus inlet temperature reads 0.22 to 0.25 K too high. An extra heat source cannot explain it, because the room was cooler than the coolant in every run. That points to a fixed offset between the two thermocouples. The 40 W run is 0.54 K high and does not fit the pattern, so it is flagged for a retest. The check is a null test: run the pump with the heater off and read the offset directly.
 </Finding>
 
 <Finding title="My first calibration was circular">
-  I rejected my own first calibration attempt because it was circular.
+  I first found the offset by assuming the coolant removed exactly the heater power, then used it to show the energy balance closed. That uses the answer to prove the answer, so I do not report the corrected balance as a result.
+</Finding>
+
+<Finding title="The hand calculation and the measurement disagree">
+  With h = 1,390 W/m²K over the 15.4 cm² copper floor, convection alone should cost 1 / (hA) = 0.47 K/W. I measured 0.36 to 0.37 K/W for the whole path. The correlation assumes a constant wall temperature, which this heater does not give, and that is one candidate. This is still open.
 </Finding>
 
 <Finding title="Entry-region heat transfer: Nu ≈ 9, not 4">
@@ -152,33 +194,20 @@ Thermal resistance stayed between 0.36 and 0.37 K/W at all four power levels, a 
 </Finding>
 
 <Finding title="Pressure drop is below sensor resolution">
-  The measured pressure drop is below the resolution of the differential pressure sensor. I report it that way and do not quote a number.
-</Finding>
-
-<Finding title="Equal flow rate is the wrong basis for comparison">
-  Comparing geometries at equal flow rate confounds velocity with geometry. The test plan now compares them at matched pumping power.
+  The straight plate should drop about 12 Pa in friction, and the sensor's total error band is at least ±100 Pa. Its readings came out negative and did not follow flow, so I report no pressure drop for this plate. The serpentine, at a predicted 5,800 Pa, uses most of the sensor's range.
 </Finding>
 
 <Finding title="Uncertainty on thermal resistance: ±2.8% (k = 1)">
-  From uncertainty propagation through the thermal resistance calculation.
+  Two sources dominate: the thermocouple pair, about ±1.9%, and the heater power, about ±2.0%, because it is a supply setpoint. Calibrating the pair and measuring power directly would bring the total to about ±0.8%.
 </Finding>
 
 <Finding title="Leaks were root-caused, then fixed">
-  The leaks came through the printed layer lines and at the gasket. Interior epoxy and RTV fixed them.
+  The leaks came through the printed layer lines and at the gasket. Interior epoxy sealed the walls and RTV sealed the gasket. The first serpentine body was saturated with water and has to be reprinted.
 </Finding>
 
 ## CFD model
 
-ANSYS Fluent conjugate heat transfer model of the straight-channel plate: half symmetry, 458K-cell poly-hexcore mesh, laminar.
-
-<Figure
-  src="cold-plate-testbed/cfd-temperature"
-  alt="Temperature contours from the half-symmetry conjugate heat transfer model of the straight-channel plate"
-  kind="CFD result"
-  caption="Conjugate heat transfer model, straight channel."
-/>
-
-<span class="pending">Pending:</span> Mesh image and the comparison between the model and the measured thermal resistance.
+ANSYS Fluent conjugate heat transfer model of the straight-channel plate, with copper and coolant solved together: half symmetry, 458K-cell poly-hexcore mesh, laminar. The first run, at 100 W, has converged. I have not published a comparison with the measured resistance, and no other geometry has been run.
 
 ## Open items
 
@@ -191,6 +220,10 @@ ANSYS Fluent conjugate heat transfer model of the straight-channel plate: half s
 
 ## Next steps
 
+- Run the zero-power null test and settle the thermocouple offset.
+- Measure heater power directly.
+- Repeat runs at each condition.
+- Reprint the serpentine body.
 - Test the three remaining geometries at matched pumping power.
 - Raise the heater wattage.
 - Fabricate designs with Georgia Tech facilities.

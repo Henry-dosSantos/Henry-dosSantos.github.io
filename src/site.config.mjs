@@ -13,9 +13,9 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/henry-dossantos',
   github: `https://github.com/${githubUser}`,
 
-  // Georgia Tech GPA. Leave null until final grades post and you confirm the value.
-  // While null, the site shows "pending". Set to a string to publish it.
-  gpa: null,
+  // Georgia Tech GPA, confirmed by Henry in Dec 2026 (Fall 2026, first semester).
+  // Set to null to hide the row.
+  gpa: '4.00',
 
   // Set to true after adding public/Henry-dos-Santos-Resume.pdf (no phone number in the PDF).
   resume: false,

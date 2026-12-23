@@ -1,6 +1,6 @@
 # Asset checklist
 
-Every figure the site is waiting for. Put each file at the path shown, commit, and push. The placeholder is replaced automatically.
+Figures the site has, and the ones that would improve it. Nothing on the site shows a placeholder today: to add a figure marked "Wanted", put the file at the path shown and add a `<Figure>` line to the project's `.mdx` file.
 
 - Formats: `.jpg`, `.png`, or `.webp`. Export iPhone HEIC photos as JPG first.
 - Size: upload the original. Aim for at least 1600 px on the long side. The build resizes and compresses.
@@ -23,16 +23,11 @@ All paths are relative to `src/assets/projects/`.
 | `cold-plate-testbed/printed-serpentine-body.jpg` | Delivered. Printed serpentine channel body, channel side, with the gasket bead. |
 | `cold-plate-testbed/heater-stack.jpg` | Delivered. Cold plate on the heater block. |
 | `cold-plate-testbed/daq.jpg` | Delivered. Thermocouple amplifier boards wired to the Arduino Mega. |
-| `cold-plate-testbed/loop-diagram.png` | Loop diagram with component order and the location of each thermocouple, the flow sensor, and the pressure taps. |
+| `cold-plate-testbed/loop-diagram.png` | Wanted. Loop diagram with component order and the location of each thermocouple, the flow sensor, and the pressure taps. |
 | `cold-plate-testbed/cold-plate-assembly.jpg` | Delivered. Assembled cold plate with the push-to-connect fittings. |
-| `cold-plate-testbed/rth-vs-power.png` | Delivered. Thermal resistance vs. heater power for the straight-channel baseline. |
-| `cold-plate-testbed/cfd-temperature.png` | Temperature contours from the Fluent half-symmetry CHT model. |
+| `cold-plate-testbed/cfd-temperature.png` | Wanted. Temperature contours from the Fluent half-symmetry CHT model at 100 W, and a mesh image. |
 
-Also needed for the write-up text (send these as text and they get added to the page):
-
-- Thermal resistance at each of the four power levels.
-- Where each thermocouple sits.
-- Mesh image, and the CFD vs. measured thermal resistance comparison.
+The thermal resistance and energy balance charts are drawn by `src/components/PowerChart.astro` from the measured data table.
 
 Raw logs, analysis scripts, CAD, firmware, and CFD files go in the `cold-plate-testbed` repository, not here. That repository's README lists where each belongs.
 
@@ -49,7 +44,7 @@ Nothing before the Jan 4, 2027 submission and team approval. After that:
 | `itherm-2027/prototype.jpg` | Held until after Jan 4, 2027 and team approval. Machined prototype. |
 | `itherm-2027/test-data.png` | Held until after Jan 4, 2027 and team approval. Measured temperature and pressure drop. |
 
-When these go up, also remove the `hold` line from each `<Figure>` in `src/content/projects/itherm-2027.mdx` and delete the "Publication hold" callout.
+When these go up, add a results section to `src/content/projects/itherm-2027.mdx` and delete the "Publication hold" callout.
 
 ## Cold plate optimizer
 
@@ -66,10 +61,11 @@ Only use output the tool has actually produced.
 
 | File | What it should show |
 | --- | --- |
-| `printed-hardware/cover.jpg` | Delivered. CAD render of a wrench kit. Shown on the home page. |
+| `printed-hardware/cover.jpg` | Delivered. CAD render of the rack layer. Shown on the home page. |
 | `printed-hardware/wrench-kit-assembled.jpg`, `wrench-kit-open.jpg`, `wrench-kit-parts.jpg` | Delivered. Photos of the printed wrench kit (small originals, shown at most about 17rem wide). |
-| `printed-hardware/rack-render.jpg`, `rack-connectors.jpg`, `rack-mesh-detail.jpg` | Delivered. CAD renders of the rack layer, the 7 connector designs, and a connector on a rail. |
-| `printed-hardware/rack.jpg` | Still needed: the second rack layer installed at Cherith Farms, connectors visible. |
+| `printed-hardware/wrench-kit-render.jpg` | Delivered. CAD render of an open wrench kit. |
+| `printed-hardware/rack-connectors.jpg`, `rack-mesh-detail.jpg` | Delivered. CAD renders of the 7 connector designs, and a connector on a rail. |
+| `printed-hardware/rack.jpg` | Wanted. The second rack layer installed at Cherith Farms, connectors visible. |
 | `printed-hardware/rack-beam-analysis.png` | Scan or clean copy of the hand beam analysis. |
 | `printed-hardware/mouthpiece-visualizers.jpg` | Delivered. CAD render of the visualizers in four sizes. |
 | `printed-hardware/hair-dryer-mount.jpg` | Delivered. Printed hair dryer mount. |
@@ -79,10 +75,15 @@ Only use output the tool has actually produced.
 
 | File | What it should show |
 | --- | --- |
-| `engineering-graphics/cover.jpg` | Shown on the home page. The printed tank or its CAD render. |
-| `engineering-graphics/tank-cad.png` | SOLIDWORKS render of the Leopard 2A8 model. |
-| `engineering-graphics/tank-print.jpg` | The SLS nylon print. |
-| `engineering-graphics/drone-cad.png` | SOLIDWORKS assembly of the drone frame, arms, legs, battery, and seed tank. |
+| `tree-drone/*` | Delivered. Renders, exploded view, and body drawing from the final team report. |
+| `tank-model/*` | Delivered. CAD views, sketches, and assembly drawing from the final report. |
+| `tank-model/print.jpg` | Wanted. Photo of the SLS nylon print. |
+
+## CubeSat
+
+| File | What it should show |
+| --- | --- |
+| `cubesat-thermal/frame.jpg` | Wanted. The printed frame prototype or a render of the 3U frame, if the club agrees. |
 
 ## Site-wide
 
